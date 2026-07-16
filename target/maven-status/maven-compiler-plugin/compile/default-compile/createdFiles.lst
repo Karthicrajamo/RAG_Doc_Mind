@@ -1,0 +1,15 @@
+com\docmind\chat\ChatController.class
+com\docmind\chat\RagService.class
+com\docmind\document\DocumentEntity.class
+com\docmind\DocMindApplication.class
+com\docmind\config\AppConfig$1.class
+com\docmind\document\DocumentController$DocumentDto.class
+com\docmind\chat\ChatController$ChatRequest.class
+com\docmind\config\AppConfig.class
+com\docmind\chat\RagService$Source.class
+com\docmind\document\DocumentEntity$Status.class
+com\docmind\ingestion\IngestionService$1.class
+com\docmind\ingestion\IngestionService.class
+com\docmind\chat\RagService$RetrievalResult.class
+com\docmind\document\DocumentController.class
+com\docmind\document\DocumentRepository.class
