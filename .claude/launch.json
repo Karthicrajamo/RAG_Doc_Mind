@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "docmind-frontend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "../docmind-frontend", "run", "dev"],
+      "port": 3000
+    }
+  ]
+}
