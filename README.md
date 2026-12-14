@@ -11,19 +11,19 @@ Upload PDFs, Word files or text, ask questions in plain English, and get answers
 
 ```mermaid
 flowchart LR
-  subgraph Write path
+  subgraph W["Write path"]
     U[POST /api/documents] -->|202 Accepted<br/>status PENDING| DC[DocumentController]
-    DC -->|@Async ingestionExecutor| IS[IngestionService]
+    DC -->|"@Async executor"| IS[IngestionService]
     IS --> T[Tika: extract text<br/>PDF · DOCX · TXT · HTML]
     T --> S[TokenTextSplitter<br/>~500-token chunks]
     S --> E[Embed with BGE-M3]
     E --> V[(pgvector<br/>HNSW · cosine)]
     IS -->|PROCESSING → READY / FAILED| DB[(documents table)]
   end
-  subgraph Read path
+  subgraph Rd["Read path"]
     Q[POST /api/chat] --> R[RagService.retrieve<br/>top-k 5 · threshold 0.40<br/>optional documentId filter]
     R --> V
-    R -->|no chunk passes| NF[&quot;Couldn't find it in your documents&quot;]
+    R -->|no chunk passes| NF["Not found in your documents"]
     R --> P[Grounded prompt<br/>numbered excerpts]
     P --> L[Llama 3.1 8B]
     L -->|SSE: sources → token… → done| C[Client]
